@@ -1,0 +1,54 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #faf7f2;
+    color: #333;
+}
+
+header {
+    background-color: #315c45;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+main {
+    padding: 40px;
+    text-align: center;
+}
+
+h2 {
+    color: #315c45;
+    margin-bottom: 20px;
+}
+
+.recettes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+article {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    width: 250px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+article h3 {
+    color: #315c45;
+    margin-bottom: 15px;
+}
+
+article p {
+    margin-bottom: 10px;
+}
