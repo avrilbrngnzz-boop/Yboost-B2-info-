@@ -24,7 +24,7 @@ main {
 }
 
 h2 {
-    color: #315c45;
+    color: #5c315c;
     margin-bottom: 20px;
 }
 
@@ -51,4 +51,44 @@ article h3 {
 
 article p {
     margin-bottom: 10px;
+}
+
+/* Barre de recherche */
+#recherche {
+    width: 60%;
+    padding: 15px 20px;
+    margin: 25px auto;
+    display: block;
+    border: 2px solid #ddd;
+    border-radius: 30px;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+}
+
+#recherche:focus {
+    border-color: #e67e22;
+    box-shadow: 0 0 8px rgba(230, 126, 34, 0.3);
+}
+
+#recherche::placeholder {
+    color: #999;
+    font-style: italic;
+}
+
+/* Filtres */
+.filtres {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.filtres select {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
 }
