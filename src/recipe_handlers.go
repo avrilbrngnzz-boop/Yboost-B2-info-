@@ -51,8 +51,6 @@ type PageData struct {
 func recipeHomeHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	user := GetUserFromSession(w, r)
-	
-	// Préparer les infos de l'utilisateur connecté
 	currentUser := &UserInfos{
 		Username:    user.Username,
 		Email:       user.Email,
@@ -66,13 +64,11 @@ func recipeHomeHandler(w http.ResponseWriter, r *http.Request, userInfos *UserIn
 		}
 	}
 
-	// Récupérer les recettes depuis la BDD
 	recipes, err := GetAllRecipes()
 	if err != nil {
 		ErrorLogger.Printf("Erreur chargement recettes: %v", err)
 	}
 
-	// Regrouper les données pour le template
 	data := PageData{
 		User:    currentUser,
 		Recipes: recipes,
