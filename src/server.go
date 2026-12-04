@@ -29,17 +29,26 @@ func StartServer() {
 	})
 
 	http.HandleFunc("/home", func(w http.ResponseWriter, r *http.Request) {
-		homeHandler(w, r, &userInfos)
+		// homeHandler(w, r, &userInfos)
+		recipeHomeHandler(w, r, &userInfos)
 	})
+
+	http.HandleFunc("/createrecipe", func(w http.ResponseWriter, r *http.Request) {
+		createRecipeHandler(w, r, &userInfos)
+	})
+
 	http.HandleFunc("/connexion", func(w http.ResponseWriter, r *http.Request) {
 		connexionHandler(w, r, &userInfos)
 	})
+
 	http.HandleFunc("/checklogin", func(w http.ResponseWriter, r *http.Request) {
 		checkloginHandler(w, r, &userInfos)
 	})
+
 	http.HandleFunc("/checkregister", func(w http.ResponseWriter, r *http.Request) {
 		checkregisterHandler(w, r, &userInfos)
 	})
+
 	http.HandleFunc("/editaccount", func(w http.ResponseWriter, r *http.Request) {
 		if userInfos.Email != "" {
 			userInfos.LoadedPP, _ = getUserPP(userInfos.Email)

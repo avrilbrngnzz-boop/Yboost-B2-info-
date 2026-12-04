@@ -105,3 +105,88 @@ article h3 {
 article p {
     margin-bottom: 10px;
 }
+
+.recette-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    overflow-y: auto;
+    padding: 40px 15px;
+}
+
+.recette-modal-content {
+    background: white;
+    max-width: 800px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 15px;
+    position: relative;
+}
+
+.fermer-modal {
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    font-size: 35px;
+    cursor: pointer;
+}
+
+.recette-modal-content img {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+#detailRecette h2 {
+    margin-top: 20px;
+}
+
+/* Cartes recettes cliquables */
+.carte-recette {
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.carte-recette:hover {
+    transform: translateY(-5px);
+}
+
+/* Contenu de la recette */
+#detailRecette {
+    text-align: left;
+}
+
+#detailRecette h2 {
+    color: #315c45;
+    margin-bottom: 20px;
+}
+
+#detailRecette h3 {
+    color: #315c45;
+    margin: 25px 0 12px;
+}
+
+#detailRecette p {
+    margin-bottom: 12px;
+}
+
+#detailRecette ul {
+    padding-left: 25px;
+}
+
+#detailRecette li {
+    margin-bottom: 8px;
+}
+
+/* Bouton fermer */
+.fermer-modal {
+    color: #315c45;
+    font-weight: bold;
+}
+
+.fermer-modal:hover {
+    color: #c0392b;
+}
