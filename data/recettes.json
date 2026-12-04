@@ -1,0 +1,93 @@
+
+[
+    {
+        "id": 1,
+        "nom": "Gratin de pommes de terre",
+        "ingredients": ["Pommes de terre", "Crème", "Fromage"],
+        "paysOrigine": "France",
+        "typePlat": "Plat",
+        "regime": "Végétarien",
+        "description": "Un délicieux gratin traditionnel.",
+        "note": 4
+    },
+    {
+        "id": 2,
+        "nom": "Bœuf bourguignon",
+        "ingredients": ["Bœuf", "Carottes", "Vin rouge", "Oignons"],
+        "paysOrigine": "France",
+        "typePlat": "Plat",
+        "regime": "Classique",
+        "description": "Un plat traditionnel français mijoté.",
+        "note": 5
+    },
+    {
+        "id": 3,
+        "nom": "Paella",
+        "ingredients": ["Riz", "Poulet", "Crevettes", "Poivrons"],
+        "paysOrigine": "Espagne",
+        "typePlat": "Plat",
+        "regime": "Classique",
+        "description": "Une spécialité espagnole aux fruits de mer.",
+        "note": 5
+    },
+    {
+        "id": 4,
+        "nom": "Pate à la bolognaise",
+        "ingredients": ["Pate", "Viande haché", "Sauce tomate", "Oignons"],
+        "paysOrigine": "Italie",
+        "typePlat": "Plat",
+        "regime": "Classique",
+        "description": "Une spécialité italienne à la tomtate.",
+        "note": 5
+    },
+    {
+        "id": 5,
+        "nom": "Tiramisu",
+        "ingredients": ["Mascarpone", "Café", "Gateau"],
+        "paysOrigine": "Italie",
+        "typePlat": "Dessert",
+        "regime": "Classique",
+        "description": "Un dessert typique d'Italie",
+        "note": 5
+    },
+    {
+        "id": 6,
+        "nom": "Steak végé",
+        "ingredients": ["Soja", "Pas de viande"],
+        "paysOrigine": "Allemagne",
+        "typePlat": "Plat",
+        "regime": "Végétarien",
+        "description": "Un plat végétarien.",
+        "note": 3
+    }, 
+    {
+        "id": 7,
+        "nom": "Salade Grecque",
+        "ingredients": ["Concombre", "Tomate", "Feta", "Oignons"],
+        "paysOrigine": "Grèce",
+        "typePlat": "Entrée",
+        "regime": "Classique",
+        "description": "Une salade composé grècque.",
+        "note": 5
+    },
+    {
+        "id": 8,
+        "nom": "Poulet curry ",
+        "ingredients": ["Poulet", "Crème", "Curry", "Oignons"],
+        "paysOrigine": "Inde",
+        "typePlat": "Plat",
+        "regime": "Classique",
+        "description": "Un plat épicé venant d'Inde.",
+        "note": 4.5
+    }, 
+    {
+        "id": 9,
+        "nom": "Sushi",
+        "ingredients": ["Feuille d'algue", "Riz", "Saumon"],
+        "paysOrigine": "Japon",
+        "typePlat": "Plat",
+        "regime": "Classique",
+        "description": "Une spécialité japonaise au poisson.",
+        "note": 5
+    }
+]

@@ -1,3 +1,41 @@
 {{template "header" .}}
-    home
+    <header class="home-header">
+        <h1>Recette du monde</h1>
+    </header>
+
+    <div class="home-intro">
+        <h1>Découvrez les recettes du monde entier !</h1>
+        <input type="text" id="recherche" placeholder="Rechercher une recette...">
+        <div class="filtres">
+            <select id="filtrePays">
+                <option value="">Tous les pays</option>
+                <option value="France">France</option>
+                <option value="Espagne">Espagne</option>
+            </select>
+
+            <select id="filtreType">
+                <option value="">Tous les plats</option>
+                <option value="Entrée">Entrée</option>
+                <option value="Plat">Plat</option>
+                <option value="Dessert">Dessert</option>
+            </select>
+
+            <select id="filtreRegime">
+                <option value="">Tous les régimes</option>
+                <option value="Végétarien">Végétarien</option>
+                <option value="Sans gluten">Sans gluten</option>
+                <option value="Classique">Classique</option>
+            </select>
+        </div>
+    </div>
+
+    <section>
+    <h2>Nos recettes</h2>
+
+    <div id="recettes" class="recettes">
+
+    </div>
+</section>
+
+<script src="/static/script.js"></script>
 {{template "footer" .}}

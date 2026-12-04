@@ -47,6 +47,11 @@ func StartServer() {
 		editaccountHandler(w, r, &userInfos)
 	})
 
+	http.HandleFunc("/api/recettes", Recettes)
+
+	fs := http.FileServer(http.Dir("static"))
+	http.Handle("/static/", http.StripPrefix("/static/", fs))
+
 	log.Printf("Server listening on https://localhost%s", serverAddr)
 	err := http.ListenAndServe(serverAddr, nil)
 	if err != nil {

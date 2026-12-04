@@ -1,13 +1,14 @@
 {{ define "header" }}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-    <div>
+    <header class="site-header">
         {{if .IsConnected}}
             <div class="user-profile-header" style="display: flex; align-items: center; gap: 15px;">
                 <a href="/editaccount" title="Paramètres du compte">
@@ -31,5 +32,5 @@
         {{else}}
             <a href="/connexion">Connexion / Inscription</a>
         {{end}}
-    </div>
+    </header>
 {{ end }}
