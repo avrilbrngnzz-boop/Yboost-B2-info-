@@ -61,7 +61,7 @@ func StartServer() {
 	fs := http.FileServer(http.Dir("static"))
 	http.Handle("/static/", http.StripPrefix("/static/", fs))
 
-	log.Printf("Server listening on 	%s", serverAddr)
+	log.Printf("Server listening on http://localhost%s", serverAddr)
 	err := http.ListenAndServe(serverAddr, nil)
 	if err != nil {
 		log.Fatal(err)
