@@ -7,6 +7,7 @@ fetch("/api/recettes")
         const filtrePays = document.getElementById("filtrePays");
         const filtreType = document.getElementById("filtreType");
         const filtreRegime = document.getElementById("filtreRegime");
+        const connecte = estConnecte;
 
         function afficherRecettes(listeRecettes) {
     liste.innerHTML = "";
@@ -23,18 +24,23 @@ fetch("/api/recettes")
         `;
     });
 
+    // Ouvrir les détails d'une recette
     document.querySelectorAll(".carte-recette").forEach((carte, index) => {
         carte.addEventListener("click", () => {
             ouvrirRecette(listeRecettes[index]);
         });
     });
+
 }
         
           
-
-        function ouvrirRecette(recette) {
+        function ouvrirRecette(recette) { // +fonction ajouter au favoris
     const modal = document.getElementById("recetteModal");
     const detail = document.getElementById("detailRecette");
+
+    let favoris = JSON.parse(localStorage.getItem("favoris")) || [];
+    const idRecette = String(recette.id);
+    const estFavori = favoris.includes(idRecette);
 
     detail.innerHTML = `
         <h2>${recette.nom}</h2>
@@ -50,13 +56,43 @@ fetch("/api/recettes")
 
         <h3>Préparation</h3>
         <p>${recette.preparation || "Aucune préparation renseignée."}</p>
+
+        ${connecte ? `
+            <button id="btnFavori">
+                ${estFavori ? "♥ Retirer des favoris" : "♡ Ajouter aux favoris"}
+            </button>
+        ` : ""}
     `;
 
     modal.style.display = "block";
-}
 
+    if (connecte) {  // ne met le bouton favoris que si user connecté 
+        document.getElementById("btnFavori").addEventListener("click", () => {
+            let favoris = JSON.parse(localStorage.getItem("favoris")) || [];
+
+            if (favoris.includes(idRecette)) {
+                favoris = favoris.filter(id => id !== idRecette);
+            } else {
+                favoris.push(idRecette);
+            }
+
+            localStorage.setItem("favoris", JSON.stringify(favoris));
+
+            document.getElementById("btnFavori").textContent =
+                favoris.includes(idRecette)
+                    ? "♥ Retirer des favoris"
+                    : "♡ Ajouter aux favoris";
+        });
+    }
+}
 document.getElementById("fermerModal").addEventListener("click", () => {
     document.getElementById("recetteModal").style.display = "none";
+});
+
+document.getElementById("recetteModal").addEventListener("click", (event) => {
+    if (event.target.id === "recetteModal") {
+        document.getElementById("recetteModal").style.display = "none";
+    }
 });
 
         function filtrerRecettes() {
