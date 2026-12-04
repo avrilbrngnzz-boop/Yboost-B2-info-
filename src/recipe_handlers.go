@@ -1,10 +1,30 @@
 package yboost
 
 import (
+	"bytes"
+	"encoding/json"
 	"html/template"
 	"net/http"
+	"os"
 )
-	
+
+func Recettes(w http.ResponseWriter, r *http.Request) {
+	donnees, err := os.ReadFile("data/recettes.json")
+
+	if err != nil {
+		http.Error(w, "Erreur lors de la lecture des recettes", http.StatusInternalServerError)
+		return
+	}
+
+	if !json.Valid(donnees) {
+		http.Error(w, "Fichier de recettes invalide", http.StatusInternalServerError)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	w.Write(donnees)
+}
+
 func createRecipeHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
 	if r.Method != http.MethodPost {
 		http.Redirect(w, r, "/home", http.StatusSeeOther)
@@ -40,8 +60,6 @@ func createRecipeHandler(w http.ResponseWriter, r *http.Request, userInfos *User
 	}
 	http.Redirect(w, r, "/home", http.StatusSeeOther)
 }
-
-
 
 type PageData struct {
 	User    *UserInfos
@@ -80,6 +98,14 @@ func recipeHomeHandler(w http.ResponseWriter, r *http.Request, userInfos *UserIn
 		http.Error(w, "Erreur chargement page", http.StatusInternalServerError)
 		return
 	}
-	
-	tmpl.ExecuteTemplate(w, "home.html", data)
+
+	var page bytes.Buffer
+	if err := tmpl.ExecuteTemplate(&page, "home.html", data); err != nil {
+		ErrorLogger.Printf("Erreur rendu template home: %v", err)
+		http.Error(w, "Erreur chargement page", http.StatusInternalServerError)
+		return
+	}
+	if _, err := w.Write(page.Bytes()); err != nil {
+		ErrorLogger.Printf("Erreur envoi page home: %v", err)
+	}
 }

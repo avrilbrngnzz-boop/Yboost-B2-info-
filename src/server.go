@@ -40,7 +40,7 @@ func StartServer() {
 	http.HandleFunc("/connexion", func(w http.ResponseWriter, r *http.Request) {
 		connexionHandler(w, r, &userInfos)
 	})
-	
+
 	http.HandleFunc("/checklogin", func(w http.ResponseWriter, r *http.Request) {
 		checkloginHandler(w, r, &userInfos)
 	})
@@ -61,7 +61,7 @@ func StartServer() {
 	fs := http.FileServer(http.Dir("static"))
 	http.Handle("/static/", http.StripPrefix("/static/", fs))
 
-	log.Printf("Server listening on https://localhost%s", serverAddr)
+	log.Printf("Server listening on 	%s", serverAddr)
 	err := http.ListenAndServe(serverAddr, nil)
 	if err != nil {
 		log.Fatal(err)
