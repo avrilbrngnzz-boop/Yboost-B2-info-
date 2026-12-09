@@ -1,11 +1,10 @@
-//affiche les recettes favoris dans profil
 fetch("/api/recettes")
     .then(response => response.json())
     .then(recettes => {
         const listeFavoris = document.getElementById("listeFavoris");
 
         let favoris = JSON.parse(localStorage.getItem("favoris")) || [];
-
+        //function affiche favoris dans profil
         function afficherFavoris() {
             listeFavoris.innerHTML = "";
 
@@ -18,7 +17,7 @@ fetch("/api/recettes")
                 return;
             }
 
-            recettesFavorites.forEach(recette => {
+            recettesFavorites.forEach(recette => { //mets la recette en favoris 
                 listeFavoris.innerHTML += `
                     <article class="carte-recette">
                         <h3>${recette.nom}</h3>
@@ -33,7 +32,7 @@ fetch("/api/recettes")
                 `;
             });
 
-            document.querySelectorAll(".btn-retirer").forEach(bouton => {
+            document.querySelectorAll(".btn-retirer").forEach(bouton => { //retirer la recette des favoris 
                 bouton.addEventListener("click", () => {
                     const idRecette = bouton.dataset.id;
 

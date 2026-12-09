@@ -30,18 +30,18 @@
     </div>
 
     <section>
-    <h2>Nos recettes</h2>
+        <h2>Nos recettes</h2>
+        <div id="recettes" class="recettes"></div>
+    </section>
 
-    <div id="recettes" class="recettes">
+    //fenêtre pop up
+    <div id="recetteModal" class="recette-modal">
+        <div class="recette-modal-content">
+            <span id="fermerModal" class="fermer-modal">&times;</span>
+            <div id="detailRecette"></div>
+        </div>
+    </div>
 
-    </div>
-</section>
-<div id="recetteModal" class="recette-modal">
-    <div class="recette-modal-content">
-        <span id="fermerModal" class="fermer-modal">&times;</span>
-        <div id="detailRecette"></div>
-    </div>
-</div>
 <script>//vérifie si user connecte 
     const estConnecte = "{{.User.IsConnected}}" === "true";
 </script>
