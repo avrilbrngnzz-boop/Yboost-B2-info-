@@ -1,11 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Mon profil</title>
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-    Account
+
+    {{template "header" .User}}
+
+    <main class="profil">
+        <section class="mes-favoris">
+            <h2>Mes recettes favorites</h2>
+            <div id="listeFavoris" class="recettes">
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/profil.js"></script>
+
+    {{template "footer" .}}
+
 </body>
 </html>
