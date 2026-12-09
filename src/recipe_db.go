@@ -65,9 +65,9 @@ func GetAllRecipes() ([]Recipe, error) {
 	for rows.Next() {
 		var r Recipe
 		err := rows.Scan(
-			&r.ID, &r.UserID, &r.Author, &r.AuthorPP, 
-			&r.Title, &r.Description, &r.Ingredients, 
-			&r.CountryOfOrigin, &r.DishType, &r.DietType, 
+			&r.ID, &r.UserID, &r.Author, &r.AuthorPP,
+			&r.Title, &r.Description, &r.Ingredients,
+			&r.CountryOfOrigin, &r.DishType, &r.DietType,
 			&r.Instructions, &r.PhotoURL, &r.CreatedAt, &r.FavoritesCount,
 		)
 		if err != nil {
@@ -75,6 +75,10 @@ func GetAllRecipes() ([]Recipe, error) {
 			return nil, err
 		}
 		recipes = append(recipes, r)
+	}
+	if err := rows.Err(); err != nil {
+		ErrorLogger.Printf("Erreur parcours des recettes: %v", err)
+		return nil, err
 	}
 	return recipes, nil
 }
@@ -115,6 +119,10 @@ func GetCommentsByRecipeID(recipeID int) ([]Comment, error) {
 		}
 		comments = append(comments, c)
 	}
+	if err := rows.Err(); err != nil {
+		ErrorLogger.Printf("Erreur parcours des commentaires: %v", err)
+		return nil, err
+	}
 	return comments, nil
 }
 
@@ -144,7 +152,11 @@ func DeleteRecipe(recipeID, userID int) error {
 		ErrorLogger.Printf("Erreur suppression recette %d: %v", recipeID, err)
 		return err
 	}
-	rows, _ := res.RowsAffected()
+	rows, err := res.RowsAffected()
+	if err != nil {
+		ErrorLogger.Printf("Erreur lecture du résultat de suppression recette %d: %v", recipeID, err)
+		return err
+	}
 	if rows == 0 {
 		return sql.ErrNoRows
 	}

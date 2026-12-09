@@ -4,13 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
+    {{if .FlashMessage}}
+        <div class="flash-message {{.FlashType}}" role="alert">{{.FlashMessage}}</div>
+    {{end}}
     <div>
         <form action="/checklogin" method="post" class="auth-form">
             <div class="form-group">
                 <label for="email_Username">E-mail ou nom d'utilisateur :</label>
-                <input type="text" id="email_Username" name="email_Username" placeholder="Votre identifiant" value="{{.Email_Username}}" required>
+                <input type="text" id="email_Username" name="email_Username" placeholder="Votre identifiant" value="{{.EmailOrUsername}}" required>
             </div>
 
             <div class="form-group">
@@ -27,7 +31,7 @@
         <form action="/checkregister" method="POST" class="auth-form">
             <div class="form-group">
                 <label>Pseudo :</label>
-                <input type="text" name="username" placeholder="Votre pseudo" value="{{.Username}}" required>
+                <input type="text" name="username" placeholder="Votre pseudo" value="{{if ne .Username "Invité"}}{{.Username}}{{end}}" required>
             </div>
             <div class="form-group">
                 <label>Email :</label>

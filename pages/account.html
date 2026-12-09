@@ -1,11 +1,133 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    Account
-</body>
-</html>
+{{template "header" .}}
+    <section>
+        <article>
+            <h2>Photo de profil</h2>
+            {{if .ProfilePictureURL}}
+                <img id="pp-preview" src="{{.ProfilePictureURL}}" alt="Photo de profil" style="width: 120px; height: 120px; object-fit: cover; border-radius: 50%; border: 2px solid #ccc;" />
+            {{else}}
+                <img id="pp-preview" src="/static/PP/defaultPP.png" alt="Photo de profil par défaut" style="width: 120px; height: 120px; object-fit: cover; border-radius: 50%; border: 2px solid #ccc;" />
+            {{end}}
+
+            <form id="pp-form" action="/addPP" method="post" enctype="multipart/form-data">
+                <input id="addPP" name="addPP" type="file" accept="image/png, image/jpeg" required>
+                <div>
+                    <button type="submit">Charger la photo</button>
+                    <button id="cancel-pp" type="button" style="display: none;">Annuler les modifications</button>
+                </div>
+            </form>
+
+            <form action="/deletePP" method="post">
+                <button type="submit">Supprimer la photo</button>
+            </form>
+
+            <script>
+                const fileInput = document.getElementById('addPP');
+                let previewImg = document.getElementById('pp-preview');
+                const cancelBtn = document.getElementById('cancel-pp');
+                let originalPP = null;
+                if (previewImg) {
+                    originalPP = previewImg.src;
+                }
+                const defaultPP = '/static/PP/defaultPP.png';
+
+                fileInput.addEventListener('change', function(e) {
+                    const file = e.target.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = function(ev) {
+                            if (!previewImg) {
+                                previewImg = document.createElement('img');
+                                previewImg.id = 'pp-preview';
+                                previewImg.alt = 'Photo de profil';
+                                previewImg.style.width = '120px';
+                                previewImg.style.height = '120px';
+                                previewImg.style.objectFit = 'cover';
+                                previewImg.style.borderRadius = '50%';
+                                previewImg.style.border = '2px solid #ccc';
+                                document.querySelector('#pp-form').parentNode.insertBefore(previewImg, document.querySelector('#pp-form'));
+                            }
+                            previewImg.src = ev.target.result;
+                            previewImg.style.display = 'block';
+                            if (cancelBtn) {
+                                cancelBtn.style.display = 'inline-block';
+                            }
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+
+                if (cancelBtn) {
+                    cancelBtn.addEventListener('click', function() {
+                        fileInput.value = '';
+                        if (originalPP && !originalPP.endsWith('defaultPP.png')) {
+                            previewImg.src = originalPP;
+                        } else {
+                            previewImg.src = defaultPP;
+                        }
+                        previewImg.style.display = 'block';
+                        cancelBtn.style.display = 'none';
+                    });
+                }
+            </script>
+        </article>
+
+        <article>
+            <h2>Nom d'utilisateur</h2>
+            <form action="/editusername" method="post">
+                <label for="editedusername">Nouveau nom d'utilisateur :</label>
+                <input type="text" id="editedusername" name="editedusername" placeholder="{{.Username}}" required>
+
+                <div class="btn-row">
+                    <input type="submit" value="Mettre à jour">
+                </div>
+            </form>
+        </article>
+
+        <article>
+            <h2>Email</h2>
+            <form action="/editemail" method="post">
+                <label for="editedemail">Nouvel email :</label>
+                <input type="email" id="editedemail" name="editedemail" placeholder="{{.Email}}" required>
+
+                <div>
+                    <input type="submit" value="Mettre à jour">
+                </div>
+            </form>
+        </article>
+
+        <article>
+            <h2>Sécurité</h2>
+            <form action="/editpassword" method="post">
+                <label for="editedpassword">Nouveau mot de passe :</label>
+                <input type="password" id="editedpassword" name="editedpassword" required>
+
+                <label for="confeditedpassword">Confirmation :</label>
+                <input type="password" id="confeditedpassword" name="confeditedpassword" required>
+
+                <div>
+                    <input type="submit" value="Changer le mot de passe">
+                </div>
+            </form>
+        </article>
+
+        <article>
+            <h2>Suppression du compte</h2>
+            <p>La suppression est irréversible.</p>
+            <form action="/deleteaccount" method="post" onsubmit="return confirm('Confirmez-vous la suppression définitive de votre compte ?');">
+                <label for="deleteaccountpassword">Confirme avec ton mot de passe :</label>
+                <input type="password" id="deleteaccountpassword" name="deleteaccountpassword" required>
+
+                <div>
+                    <button type="submit">Supprimer le compte</button>
+                </div>
+            </form>
+        </article>
+    </section>
+
+    <div>
+        <form action="/logout" method="post">
+            <button type="submit">Se déconnecter</button>
+        </form>
+    </div>
+
+{{template "footer" .}}

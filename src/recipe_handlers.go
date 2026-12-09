@@ -30,16 +30,8 @@ func createRecipeHandler(w http.ResponseWriter, r *http.Request, userInfos *User
 		http.Redirect(w, r, "/home", http.StatusSeeOther)
 		return
 	}
-	user := GetUserFromSession(w, r)
-	if !user.IsConnected {
+	if !userInfos.IsConnected {
 		http.Redirect(w, r, "/connexion", http.StatusSeeOther)
-		return
-	}
-	var userID int
-	err := db.QueryRow("SELECT id FROM Users WHERE email = ?", user.Email).Scan(&userID)
-	if err != nil {
-		ErrorLogger.Printf("Erreur récupération ID user pour la création de la recette: %v", err)
-		http.Error(w, "Erreur interne du serveur", http.StatusInternalServerError)
 		return
 	}
 
@@ -53,7 +45,7 @@ func createRecipeHandler(w http.ResponseWriter, r *http.Request, userInfos *User
 	photoURL := r.FormValue("photo_url")
 
 	if title != "" && ingredients != "" && instructions != "" {
-		err = CreateRecipe(userID, title, description, ingredients, country, dishType, dietType, instructions, photoURL)
+		err := CreateRecipe(int(userInfos.UserID), title, description, ingredients, country, dishType, dietType, instructions, photoURL)
 		if err != nil {
 			ErrorLogger.Printf("Erreur insertion recette: %v", err)
 		}
@@ -68,27 +60,16 @@ type PageData struct {
 
 func recipeHomeHandler(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	user := GetUserFromSession(w, r)
-	currentUser := &UserInfos{
-		Username:    user.Username,
-		Email:       user.Email,
-		IsConnected: user.IsConnected,
-	}
-
-	if user.IsConnected {
-		pp, err := getUserPP(user.Email)
-		if err == nil {
-			currentUser.LoadedPP = pp
-		}
-	}
-
 	recipes, err := GetAllRecipes()
 	if err != nil {
 		ErrorLogger.Printf("Erreur chargement recettes: %v", err)
+		http.Error(w, "Erreur chargement des recettes", http.StatusInternalServerError)
+		return
 	}
+	LoadFlash(w, r, userInfos)
 
 	data := PageData{
-		User:    currentUser,
+		User:    userInfos,
 		Recipes: recipes,
 	}
 

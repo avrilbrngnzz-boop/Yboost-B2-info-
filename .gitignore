@@ -1,0 +1,8 @@
+.env
+.env.*
+
+# Generated local data
+*.log
+yboost.db
+static/pp/PPofNum*
+tests/*

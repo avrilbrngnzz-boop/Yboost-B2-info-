@@ -1,51 +1,59 @@
 package yboost
 
 import (
-	"fmt"
+	"database/sql"
 	"net/http"
-	"regexp"
 	"strings"
 
 	"golang.org/x/crypto/bcrypt"
 )
 
-func checkPasswordCharacters(userInfos *UserInfos) {
-	var allowedCharacters = regexp.MustCompile(`^[\x21-\x7E]+$`)
-	var CPC_hasUpper = regexp.MustCompile(`[A-Z]`)
-	var CPC_hasLower = regexp.MustCompile(`[a-z]`)
-	var CPC_hasDigit = regexp.MustCompile(`[0-9]`)
-	var hasSpecial = regexp.MustCompile(`[!"#$%&'()*+,\-./:;<=>?@[\\\]^_{|}~]`)
-
-	if !allowedCharacters.MatchString(userInfos.Password) ||
-		!CPC_hasUpper.MatchString(userInfos.Password) ||
-		!CPC_hasLower.MatchString(userInfos.Password) ||
-		!CPC_hasDigit.MatchString(userInfos.Password) ||
-		!hasSpecial.MatchString(userInfos.Password) {
+func validatePasswordComposition(userInfos *UserInfos) {
+	if !isValidPassword(userInfos.Password, 0) {
 		userInfos.PrintError = "La composition du mot de passe ne respecte pas les critères attendus. Veuillez réessayer."
 	}
 }
 
-func dataLoginCheck(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
-	var comparepassword_hash string
-	var userID string
+func processLogin(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
+	var comparePasswordHash string
+	var userID int64
 
-	if strings.Contains(userInfos.Email_Username, "@") {
-		userInfos.Email = userInfos.Email_Username
-		db.QueryRow("SELECT id, username, password_hash FROM Users WHERE email=?", userInfos.Email).Scan(&userID, &userInfos.Username, &comparepassword_hash)
+	var err error
+	if strings.Contains(userInfos.EmailOrUsername, "@") {
+		userInfos.Email = userInfos.EmailOrUsername
+		err = db.QueryRow("SELECT id, username, password_hash FROM Users WHERE email=?", userInfos.Email).Scan(&userID, &userInfos.Username, &comparePasswordHash)
 	} else {
-		userInfos.Username = userInfos.Email_Username
-		db.QueryRow("SELECT id, email, password_hash FROM Users WHERE username=?", userInfos.Username).Scan(&userID, &userInfos.Email, &comparepassword_hash)
+		userInfos.Username = userInfos.EmailOrUsername
+		err = db.QueryRow("SELECT id, email, password_hash FROM Users WHERE username=?", userInfos.Username).Scan(&userID, &userInfos.Email, &comparePasswordHash)
 	}
-	userInfos.DBid = userID
+	if err != nil {
+		if err != sql.ErrNoRows {
+			ErrorLogger.Printf("Erreur de recherche du compte lors de la connexion: %v", err)
+		}
+		userInfos.PrintError = "Email ou mot de passe incorrect."
+		SetFlash(w, "error", userInfos.PrintError)
+		userInfos.PrintError = ""
+		http.Redirect(w, r, "/connexion", http.StatusSeeOther)
+		return
+	}
+	userInfos.UserID = userID
 
-	if bcrypt.CompareHashAndPassword([]byte(comparepassword_hash), []byte(userInfos.Password)) == nil {
+	if bcrypt.CompareHashAndPassword([]byte(comparePasswordHash), []byte(userInfos.Password)) == nil {
 		userInfos.PrintError = ""
 		sessionToken := GenerateToken(userInfos.Email)
 
-		db.Exec("DELETE FROM Session WHERE user_id = ?", userID)
+		if _, err := db.Exec("DELETE FROM Session WHERE user_id = ?", userID); err != nil {
+			ErrorLogger.Printf("Erreur de suppression de l'ancienne session: %v", err)
+			SetFlash(w, "error", "Impossible de créer une session. Veuillez réessayer.")
+			http.Redirect(w, r, "/connexion", http.StatusSeeOther)
+			return
+		}
 		_, err := db.Exec("INSERT INTO Session (user_id, token) VALUES (?, ?)", userID, sessionToken)
 		if err != nil {
-			fmt.Println("Erreur création session DB:", err)
+			ErrorLogger.Printf("Erreur création session DB: %v", err)
+			SetFlash(w, "error", "Impossible de créer une session. Veuillez réessayer.")
+			http.Redirect(w, r, "/connexion", http.StatusSeeOther)
+			return
 		}
 
 		http.SetCookie(w, &http.Cookie{
@@ -56,58 +64,36 @@ func dataLoginCheck(w http.ResponseWriter, r *http.Request, userInfos *UserInfos
 			MaxAge:   86400,
 		})
 
-		userInfos.Password = ""
 		http.Redirect(w, r, "/home", http.StatusSeeOther)
 	} else {
 		userInfos.PrintError = "Email ou mot de passe incorrect."
-		userInfos.Password = ""
 		SetFlash(w, "error", userInfos.PrintError)
-		println(userInfos.PrintError)
 		userInfos.PrintError = ""
 		http.Redirect(w, r, "/connexion", http.StatusSeeOther)
 	}
 }
 
-func dataRegisterSend(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
-	var emailRegex = regexp.MustCompile(`^[^\s@]+@[^\s@]+\.[^\s@]+$`)
+func processRegistration(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
 	userInfos.PrintError = ""
 
-	checkUsernameChar := "!\"#$%&'()*+,-./:;<=>?@[\\]^ ` {|}~€£¥©®™§"
-	var usernameCharIsOk = true
-	for _, charac := range userInfos.Username {
-		if strings.ContainsRune(checkUsernameChar, charac) {
-			usernameCharIsOk = false
-			break
-		}
-	}
-
-	if !usernameCharIsOk {
+	if !isValidUsername(userInfos.Username) {
 		userInfos.PrintError = "Le seul caractère spécial autorisé pour le nom d'utilisateur est _ . Veuillez réessayer."
-		userInfos.Password = ""
-		userInfos.ConfirmPassword = ""
 		SetFlash(w, "error", userInfos.PrintError)
-		println(userInfos.PrintError)
 		userInfos.PrintError = ""
 		http.Redirect(w, r, "/connexion", http.StatusSeeOther)
 		return
 	}
 
-	if !emailRegex.MatchString(userInfos.Email) {
-		userInfos.Password = ""
-		userInfos.ConfirmPassword = ""
+	if !isValidEmail(userInfos.Email) {
 		userInfos.PrintError = "Le format du mail est incorrecte. Veuillez réessayer."
 		SetFlash(w, "error", userInfos.PrintError)
-		println(userInfos.PrintError)
 		http.Redirect(w, r, "/connexion", http.StatusSeeOther)
 		return
 	}
 
-	checkPasswordCharacters(userInfos)
+	validatePasswordComposition(userInfos)
 	if userInfos.PrintError != "" {
-		userInfos.Password = ""
-		userInfos.ConfirmPassword = ""
 		SetFlash(w, "error", userInfos.PrintError)
-		println(userInfos.PrintError)
 		userInfos.PrintError = ""
 		http.Redirect(w, r, "/connexion", http.StatusSeeOther)
 		return
@@ -115,10 +101,7 @@ func dataRegisterSend(w http.ResponseWriter, r *http.Request, userInfos *UserInf
 
 	if len(userInfos.Password) < 12 {
 		userInfos.PrintError = "La taille du mot de passe doit être d'au moins 12 caractères."
-		userInfos.Password = ""
-		userInfos.ConfirmPassword = ""
 		SetFlash(w, "error", userInfos.PrintError)
-		println(userInfos.PrintError)
 		userInfos.PrintError = ""
 		http.Redirect(w, r, "/connexion", http.StatusSeeOther)
 		return
@@ -126,24 +109,23 @@ func dataRegisterSend(w http.ResponseWriter, r *http.Request, userInfos *UserInf
 
 	if userInfos.Password != userInfos.ConfirmPassword {
 		userInfos.PrintError = "Les mots de passe ne correspondent pas."
-		userInfos.Password = ""
-		userInfos.ConfirmPassword = ""
 		SetFlash(w, "error", userInfos.PrintError)
-		println(userInfos.PrintError)
 		userInfos.PrintError = ""
 		http.Redirect(w, r, "/connexion", http.StatusSeeOther)
 		return
 	}
 
-	password_hash, err := bcrypt.GenerateFromPassword([]byte(userInfos.Password), bcrypt.DefaultCost)
+	passwordHash, err := bcrypt.GenerateFromPassword([]byte(userInfos.Password), bcrypt.DefaultCost)
 	if err != nil {
-		panic(err)
+		ErrorLogger.Printf("Erreur de hachage du mot de passe lors de l'inscription: %v", err)
+		SetFlash(w, "error", "Impossible de créer le compte. Veuillez réessayer plus tard.")
+		http.Redirect(w, r, "/connexion", http.StatusSeeOther)
+		return
 	}
 
-	res, err := db.Exec("INSERT INTO Users (username, email, password_hash) VALUES (?, ?, ?)", userInfos.Username, userInfos.Email, string(password_hash))
+	res, err := db.Exec("INSERT INTO Users (username, email, password_hash) VALUES (?, ?, ?)", userInfos.Username, userInfos.Email, string(passwordHash))
 	if err != nil {
 		errMsg := err.Error()
-		println(errMsg)
 		if strings.Contains(errMsg, "email") && strings.Contains(errMsg, "unique") {
 			userInfos.PrintError = "Cet email est déjà utilisé."
 		} else if strings.Contains(errMsg, "username") && strings.Contains(errMsg, "unique") {
@@ -151,18 +133,26 @@ func dataRegisterSend(w http.ResponseWriter, r *http.Request, userInfos *UserInf
 		} else {
 			userInfos.PrintError = "Impossible de créer le compte. Veuillez réessayer plus tard."
 		}
-		userInfos.Password = ""
-		userInfos.ConfirmPassword = ""
 		SetFlash(w, "error", userInfos.PrintError)
-		println(userInfos.PrintError)
 		userInfos.PrintError = ""
 		http.Redirect(w, r, "/connexion", http.StatusSeeOther)
 		return
 	}
 
-	lastID, _ := res.LastInsertId()
+	lastID, err := res.LastInsertId()
+	if err != nil {
+		ErrorLogger.Printf("Erreur de récupération de l'identifiant du compte créé: %v", err)
+		SetFlash(w, "error", "Compte créé, mais connexion impossible. Veuillez vous connecter.")
+		http.Redirect(w, r, "/connexion", http.StatusSeeOther)
+		return
+	}
 	token := GenerateToken(userInfos.Email)
-	db.Exec("INSERT INTO Session (user_id, token) VALUES (?, ?)", lastID, token)
+	if _, err := db.Exec("INSERT INTO Session (user_id, token) VALUES (?, ?)", lastID, token); err != nil {
+		ErrorLogger.Printf("Erreur création session après inscription: %v", err)
+		SetFlash(w, "error", "Compte créé, mais connexion impossible. Veuillez vous connecter.")
+		http.Redirect(w, r, "/connexion", http.StatusSeeOther)
+		return
+	}
 
 	http.SetCookie(w, &http.Cookie{
 		Name:     "session_token",
@@ -171,10 +161,8 @@ func dataRegisterSend(w http.ResponseWriter, r *http.Request, userInfos *UserInf
 		HttpOnly: true,
 	})
 
-	db.QueryRow("SELECT id FROM Users WHERE email=?", userInfos.Email).Scan(&userInfos.DBid)
+	userInfos.UserID = lastID
 
-	userInfos.Password = ""
-	userInfos.ConfirmPassword = ""
 	userInfos.PrintError = ""
 	http.Redirect(w, r, "/home", http.StatusSeeOther)
 }

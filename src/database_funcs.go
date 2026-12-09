@@ -2,8 +2,8 @@ package yboost
 
 import (
 	"database/sql"
-	"fmt"
 	"errors"
+	"fmt"
 	"os"
 
 	_ "github.com/mattn/go-sqlite3"
@@ -107,14 +107,4 @@ func CreateDB() {
 		ErrorLogger.Fatalf("Erreur lors de la création des tables: %v", err)
 	}
 	InfoLogger.Println("Verification/creation des tables terminee.")
-}
-
-func getUserPP(email string) (string, error) {
-	var pp string
-	//Ajout de COALESCE pour transformer le NULL de SQLite en chaine vide ""
-	err := db.QueryRow("SELECT COALESCE(photo_profil, '') FROM Users WHERE email = ?", email).Scan(&pp)
-	if err != nil && err != sql.ErrNoRows {
-		ErrorLogger.Printf("Erreur récupération photo_profil pour %s: %v", email, err)
-	}
-	return pp, err
 }

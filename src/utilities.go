@@ -25,12 +25,12 @@ func GetUserFromSession(w http.ResponseWriter, r *http.Request) *UserInfos {
 
 	var user UserInfos
 	query := `
-        SELECT Users.username, Users.email 
+        SELECT Users.id, Users.username, Users.email, COALESCE(Users.photo_profil, '')
         FROM Users 
         INNER JOIN Session ON Users.id = Session.user_id 
         WHERE Session.token = ?`
 
-	err = db.QueryRow(query, cookie.Value).Scan(&user.Username, &user.Email)
+	err = db.QueryRow(query, cookie.Value).Scan(&user.UserID, &user.Username, &user.Email, &user.ProfilePictureURL)
 	if err != nil {
 		if err != sql.ErrNoRows {
 			log.Printf("Erreur vérification session: %v", err)
@@ -95,5 +95,18 @@ func LoadFlash(w http.ResponseWriter, r *http.Request, userInfos *UserInfos) {
 	kind, message := GetFlash(w, r)
 	userInfos.FlashType = kind
 	userInfos.FlashMessage = message
+	userInfos.PrintError = ""
+}
+
+func PushAccountFlash(w http.ResponseWriter, userInfos *UserInfos) {
+	if userInfos.PrintError == "" {
+		return
+	}
+	kind := "error"
+	switch userInfos.PrintError {
+	case "Pseudo mis à jour.", "Email mis à jour.", "Mot de passe modifié avec succès.", "Compte supprimé avec succès.", "Photo de profil mise à jour.", "Photo de profil supprimée.", "Déconnecté avec succès.":
+		kind = "success"
+	}
+	SetFlash(w, kind, userInfos.PrintError)
 	userInfos.PrintError = ""
 }
