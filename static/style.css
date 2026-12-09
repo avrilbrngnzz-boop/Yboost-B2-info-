@@ -190,3 +190,22 @@ article p {
 .fermer-modal:hover {
     color: #c0392b;
 }
+
+.notation {
+    margin: 15px 0;
+}
+
+.etoiles {
+    display: flex;
+    gap: 5px;
+}
+
+.etoiles span {
+    color: #ccc;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.etoiles span:hover {
+    color: #f1c40f;
+}

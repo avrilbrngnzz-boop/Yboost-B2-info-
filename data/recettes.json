@@ -2,6 +2,7 @@
 [
     {
         "id": 1,
+        "user": "avril",
         "nom": "Gratin de pommes de terre",
         "ingredients": ["Pommes de terre", "Crème", "Fromage"],
         "paysOrigine": "France",
@@ -12,6 +13,7 @@
     },
     {
         "id": 2,
+        "user": "avril",
         "nom": "Bœuf bourguignon",
         "ingredients": ["Bœuf", "Carottes", "Vin rouge", "Oignons"],
         "paysOrigine": "France",
@@ -22,6 +24,7 @@
     },
     {
         "id": 3,
+        "user": "avril",
         "nom": "Paella",
         "ingredients": ["Riz", "Poulet", "Crevettes", "Poivrons"],
         "paysOrigine": "Espagne",
@@ -32,6 +35,7 @@
     },
     {
         "id": 4,
+        "user": "avril",
         "nom": "Pate à la bolognaise",
         "ingredients": ["Pate", "Viande haché", "Sauce tomate", "Oignons"],
         "paysOrigine": "Italie",
@@ -42,6 +46,7 @@
     },
     {
         "id": 5,
+        "user": "avril",
         "nom": "Tiramisu",
         "ingredients": ["Mascarpone", "Café", "Gateau"],
         "paysOrigine": "Italie",
@@ -52,6 +57,7 @@
     },
     {
         "id": 6,
+        "user": "avril",
         "nom": "Steak végé",
         "ingredients": ["Soja", "Pas de viande"],
         "paysOrigine": "Allemagne",
@@ -62,6 +68,7 @@
     }, 
     {
         "id": 7,
+        "user": "avril",
         "nom": "Salade Grecque",
         "ingredients": ["Concombre", "Tomate", "Feta", "Oignons"],
         "paysOrigine": "Grèce",
@@ -72,6 +79,7 @@
     },
     {
         "id": 8,
+        "user": "avril",
         "nom": "Poulet curry ",
         "ingredients": ["Poulet", "Crème", "Curry", "Oignons"],
         "paysOrigine": "Inde",
@@ -82,6 +90,7 @@
     }, 
     {
         "id": 9,
+        "user": "avril",
         "nom": "Sushi",
         "ingredients": ["Feuille d'algue", "Riz", "Saumon"],
         "paysOrigine": "Japon",
@@ -89,5 +98,237 @@
         "regime": "Classique",
         "description": "Une spécialité japonaise au poisson.",
         "note": 5
-    }
+    }, 
+    {
+        "id": 10,
+        "user": "avril",
+        "nom": "Tacos",
+        "ingredients": ["Tortillas de maïs sans gluten","Poulet mariné","Mangue","Avocat","Chou rouge","Citron vert","Coriandre"],
+        "paysOrigine": "Mexique",
+        "typePlat": "Plat",
+        "regime": "Sans gluten",
+        "description": "Des tacos colorés et festifs garnis de poulet, mangue et avocat pour une explosion de saveurs tropicales.",
+        "note": 5
+    },
+    {
+    "id": 11,
+    "user": "avril",
+    "nom": "Lasagnes",
+    "ingredients": ["Pâtes à lasagnes", "Viande hachée", "Sauce tomate", "Fromage"],
+    "paysOrigine": "Italie",
+    "typePlat": "Plat",
+    "regime": "Classique",
+    "description": "Des couches de pâtes, viande et fromage gratiné.",
+    "note": 5
+  },
+  {
+    "id": 12,
+    "user": "avril",
+    "nom": "Ratatouille",
+    "ingredients": ["Courgette", "Aubergine", "Tomate", "Poivron"],
+    "paysOrigine": "France",
+    "typePlat": "Plat",
+    "regime": "Végétarien",
+    "description": "Un mélange de légumes mijotés du sud de la France.",
+    "note": 4.5
+  },
+  {
+    "id": 13,
+    "user": "avril",
+    "nom": "Couscous",
+    "ingredients": ["Semoule", "Poulet", "Carottes", "Courgettes"],
+    "paysOrigine": "Maroc",
+    "typePlat": "Plat",
+    "regime": "Classique",
+    "description": "Un plat généreux accompagné de légumes.",
+    "note": 5
+  },
+  {
+    "id": 14,
+    "user": "avril",
+    "nom": "Pizza Margherita",
+    "ingredients": ["Pâte à pizza", "Sauce tomate", "Mozzarella", "Basilic"],
+    "paysOrigine": "Italie",
+    "typePlat": "Plat",
+    "regime": "Végétarien",
+    "description": "Une pizza italienne simple et savoureuse.",
+    "note": 4.5
+  },
+  {
+    "id": 15,
+    "user": "avril",
+    "nom": "Fondant au chocolat",
+    "ingredients": ["Chocolat", "Beurre", "Œufs", "Farine"],
+    "paysOrigine": "France",
+    "typePlat": "Dessert",
+    "regime": "Végétarien",
+    "description": "Un gâteau au cœur coulant de chocolat.",
+    "note": 5
+  },
+  {
+    "id": 16,
+    "user": "avril",
+    "nom": "Burger maison",
+    "ingredients": ["Pain burger", "Steak", "Salade", "Tomate"],
+    "paysOrigine": "États-Unis",
+    "typePlat": "Plat",
+    "regime": "Classique",
+    "description": "Le célèbre sandwich américain.",
+    "note": 4
+  },
+  {
+    "id": 17,
+    "user": "avril",
+    "nom": "Falafels",
+    "ingredients": ["Pois chiches", "Persil", "Ail", "Oignon"],
+    "paysOrigine": "Liban",
+    "typePlat": "Plat",
+    "regime": "Végétalien",
+    "description": "Boulettes croustillantes à base de pois chiches.",
+    "note": 4.5
+  },
+  {
+    "id": 18,
+    "user": "avril",
+    "nom": "Moussaka",
+    "ingredients": ["Aubergines", "Viande hachée", "Béchamel"],
+    "paysOrigine": "Grèce",
+    "typePlat": "Plat",
+    "regime": "Classique",
+    "description": "Un gratin grec traditionnel.",
+    "note": 4.5
+  },
+  {
+    "id": 19,
+    "user": "avril",
+    "nom": "Pad Thaï",
+    "ingredients": ["Nouilles de riz", "Poulet", "Œufs", "Cacahuètes"],
+    "paysOrigine": "Thaïlande",
+    "typePlat": "Plat",
+    "regime": "Classique",
+    "description": "Un plat thaïlandais parfumé et équilibré.",
+    "note": 5
+  },
+  {
+    "id": 20,
+    "user": "avril",
+    "nom": "Cheesecake",
+    "ingredients": ["Fromage frais", "Biscuits", "Beurre"],
+    "paysOrigine": "États-Unis",
+    "typePlat": "Dessert",
+    "regime": "Végétarien",
+    "description": "Un dessert crémeux sur une base biscuitée.",
+    "note": 4.5
+  },
+  {
+    "id": 21,
+    "user": "avril",
+    "nom": "Poké Bowl",
+    "ingredients": ["Riz", "Saumon", "Avocat", "Concombre"],
+    "paysOrigine": "Hawaï",
+    "typePlat": "Plat",
+    "regime": "Sans gluten",
+    "description": "Un bol frais et coloré.",
+    "note": 5
+  },
+  {
+    "id": 22,
+    "user": "avril",
+    "nom": "Chili sin carne",
+    "ingredients": ["Haricots rouges", "Maïs", "Tomates", "Poivrons"],
+    "paysOrigine": "Mexique",
+    "typePlat": "Plat",
+    "regime": "Végétalien",
+    "description": "Une version végétale du chili.",
+    "note": 4
+  },
+  {
+    "id": 23,
+    "user": "avril",
+    "nom": "Crêpes",
+    "ingredients": ["Farine", "Œufs", "Lait"],
+    "paysOrigine": "France",
+    "typePlat": "Dessert",
+    "regime": "Végétarien",
+    "description": "Un classique de la cuisine française.",
+    "note": 5
+  },
+  {
+    "id": 24,
+    "user": "avril",
+    "nom": "Tom Yum",
+    "ingredients": ["Crevettes", "Citronnelle", "Champignons"],
+    "paysOrigine": "Thaïlande",
+    "typePlat": "Entrée",
+    "regime": "Classique",
+    "description": "Une soupe thaïlandaise épicée.",
+    "note": 4.5
+  },
+  {
+    "id": 25,
+    "user": "avril",
+    "nom": "Gaufres",
+    "ingredients": ["Farine", "Lait", "Œufs", "Sucre"],
+    "paysOrigine": "Belgique",
+    "typePlat": "Dessert",
+    "regime": "Végétarien",
+    "description": "Des gaufres moelleuses et croustillantes.",
+    "note": 4.5
+  },
+  {
+    "id": 26,
+    "user": "avril",
+    "nom": "Risotto aux champignons",
+    "ingredients": ["Riz arborio", "Champignons", "Parmesan"],
+    "paysOrigine": "Italie",
+    "typePlat": "Plat",
+    "regime": "Végétarien",
+    "description": "Un risotto crémeux aux saveurs boisées.",
+    "note": 5
+  },
+  {
+    "id": 27,
+    "user": "avril",
+    "nom": "Burrito",
+    "ingredients": ["Tortilla", "Poulet", "Riz", "Haricots rouges"],
+    "paysOrigine": "Mexique",
+    "typePlat": "Plat",
+    "regime": "Classique",
+    "description": "Une tortilla garnie et roulée.",
+    "note": 4.5
+  },
+  {
+    "id": 28,
+    "user": "avril",
+    "nom": "Mochi",
+    "ingredients": ["Farine de riz gluant", "Pâte de haricots rouges"],
+    "paysOrigine": "Japon",
+    "typePlat": "Dessert",
+    "regime": "Végétalien",
+    "description": "Une petite douceur japonaise moelleuse.",
+    "note": 4
+  },
+  {
+    "id": 29,
+    "user": "avril",
+    "nom": "Fish and Chips",
+    "ingredients": ["Poisson", "Pommes de terre", "Farine"],
+    "paysOrigine": "Royaume-Uni",
+    "typePlat": "Plat",
+    "regime": "Classique",
+    "description": "Le célèbre plat britannique.",
+    "note": 4
+  },
+  {
+    "id": 30,
+    "user": "avril",
+    "nom": "Taboulé",
+    "ingredients": ["Semoule", "Tomates", "Menthe", "Persil"],
+    "paysOrigine": "Liban",
+    "typePlat": "Entrée",
+    "regime": "Végétalien",
+    "description": "Une salade fraîche et parfumée.",
+    "note": 4.5
+  }
 ]
+
